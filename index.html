@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Resume Matcher helps candidates compare a resume PDF against a job description with ATS scoring, skill matching, and course recommendations.">
+    <title>AI Resume Matcher</title>
+    <link rel="stylesheet" href="/static/css/ats_ui.css">
+</head>
+<body>
+    <div class="wrapper" id="top">
+        <!-- =========================================================
+             Header
+        ========================================================== -->
+        <header class="header">
+            <a id="homeLink" class="logo-section" href="#top" aria-label="Go to dashboard">
+                <div class="logo-circle" aria-hidden="true">AR</div>
+                <div>
+                    <h2>AI Resume Matcher</h2>
+                    <p>Professional ATS dashboard for resume-to-job matching</p>
+                </div>
+            </a>
+
+            <nav aria-label="Primary navigation">
+                <button type="button" class="nav-btn active" data-action="home">Dashboard</button>
+                <button type="button" class="nav-btn" id="aboutButton" data-action="about">About</button>
+                <button type="button" class="nav-btn" id="githubButton" data-action="github">GitHub</button>
+                <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- =====================================================
+                 Hero
+            ====================================================== -->
+            <section class="hero" aria-labelledby="heroTitle">
+                <p id="statusPill" class="badge">Ready for analysis</p>
+                <h1 id="heroTitle">Find the ATS match between your resume and the role.</h1>
+                <p>
+                    Upload a PDF resume, paste the job description, and review semantic similarity,
+                    weighted ATS scoring, missing skills, and tailored course recommendations in one focused workflow.
+                </p>
+            </section>
+
+            <!-- =====================================================
+                 Form
+            ====================================================== -->
+            <form id="resumeForm" action="/analyze" method="POST" enctype="multipart/form-data">
+                <section class="input-grid" aria-labelledby="inputsTitle">
+                    <h2 id="inputsTitle" class="hidden">Resume and job description inputs</h2>
+
+                    <!-- Resume Upload Card -->
+                    <section class="card" aria-labelledby="resumeCardTitle">
+                        <div class="card-header">
+                            <h3 id="resumeCardTitle">📄 Resume Upload</h3>
+                            <span class="badge">PDF Only</span>
+                        </div>
+
+                        <label for="fileInput">Resume file</label>
+                        <p id="fileHelp">Drag and drop your resume or browse for a PDF file.</p>
+
+                        <div class="upload-box" id="fileDropzone" role="button" tabindex="0" aria-label="Upload resume PDF by drag and drop or browse">
+                            <div class="upload-icon" aria-hidden="true">⬆</div>
+                            <h4>Upload Resume</h4>
+                            <p>Drag &amp; Drop or Browse</p>
+
+                            <input
+                                id="fileInput"
+                                name="resume_file"
+                                type="file"
+                                accept=".pdf,application/pdf"
+                                hidden
+                                required
+                                aria-describedby="fileHelp fileNameDisplay"
+                            >
+
+                            <button type="button" class="secondary-btn" id="browseButton">Browse File</button>
+
+                            <div id="fileNameDisplay" aria-live="polite">No file selected</div>
+                        </div>
+                    </section>
+
+                    <!-- Job Description Card -->
+                    <section class="card" aria-labelledby="jobCardTitle">
+                        <div class="card-header">
+                            <h3 id="jobCardTitle">💼 Job Description</h3>
+                            <span class="badge">Text</span>
+                        </div>
+
+                        <label for="jobTextarea">Paste the job description</label>
+                        <p id="jobHelp">Add the full posting so the ATS score can compare skills, experience, education, and certifications.</p>
+
+                        <textarea
+                            id="jobTextarea"
+                            name="job_description"
+                            placeholder="Paste complete Job Description here..."
+                            required
+                            aria-describedby="jobHelp counterDisplay"
+                        ></textarea>
+
+                        <div class="text-footer">
+                            <span id="counterDisplay" aria-live="polite">0 Characters</span>
+                        </div>
+                    </section>
+                </section>
+
+                <div class="analyze-section">
+                    <button type="submit" id="analyzeButton" class="analyze-btn" disabled>Analyze Resume</button>
+                </div>
+            </form>
+
+            <!-- =====================================================
+                 Status
+            ====================================================== -->
+            <div id="messageArea" aria-live="polite" aria-atomic="true"></div>
+
+            <!-- =====================================================
+                 Loading
+            ====================================================== -->
+            <section id="loadingSection" class="loading-card hidden hidden-shell" aria-live="polite" aria-busy="true">
+                <h3>AI is analyzing your resume...</h3>
+                <div class="progress-bar" aria-hidden="true">
+                    <div class="progress-fill"></div>
+                </div>
+                <ul>
+                    <li>✓ Reading Resume</li>
+                    <li>✓ Extracting Skills</li>
+                    <li>✓ Calculating Similarity</li>
+                    <li>✓ Generating ATS Score</li>
+                    <li>✓ Building Report</li>
+                </ul>
+            </section>
+
+            <!-- =====================================================
+                 Results
+            ====================================================== -->
+            <section id="resultsSection" class="hidden hidden-shell" aria-live="polite"></section>
+        </main>
+
+        <!-- =========================================================
+             About Modal
+        ========================================================== -->
+        <div class="modal hidden hidden-shell" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="aboutModalTitle">About AI Resume Matcher</h3>
+                    <button type="button" id="closeModal" aria-label="Close about modal">×</button>
+                </div>
+                <div class="modal-body">
+                    <p>
+                        AI Resume Matcher compares a resume PDF with a job description using semantic similarity,
+                        weighted ATS scoring, and structured course recommendations to help candidates improve fit.
+                    </p>
+                    <p>Technologies</p>
+                    <ul>
+                        <li>FastAPI</li>
+                        <li>Sentence Transformers</li>
+                        <li>Cosine Similarity</li>
+                        <li>Weighted Scoring</li>
+                        <li>PyMuPDF</li>
+                        <li>Matplotlib</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- =========================================================
+             Footer
+        ========================================================== -->
+        <footer>
+            <p>AI Resume Matcher</p>
+            <p>Powered by FastAPI</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/ats_ui.js"></script>
+</body>
+</html>
