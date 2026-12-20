@@ -1,0 +1,13 @@
+
+streamlit
+pandas
+numpy
+sentence-transformers
+scikit-learn
+PyMuPDF
+nltk
+spacy
+regex
+reportlab
+matplotlib
+
